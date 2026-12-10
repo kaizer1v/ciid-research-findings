@@ -27,7 +27,7 @@ export const chapters = [
   // 1 ────────────────────────────────────────────────────────────────────────
   {
     id: "diaper-benefits",
-    title: "What is so cool about disposable diapers",
+    title: "Disposable diapers are an amazing feat of engineering",
     sections: [
       {
         type: "scrolly",
@@ -57,69 +57,69 @@ export const chapters = [
   },
 
   // 2 ────────────────────────────────────────────────────────────────────────
-  {
-    id: "diaper-disadvantages",
-    title: "Disposable diaper disadvantages",
-    transition: "but ...",
-    sections: [
-      {
-        type: "scrolly",
-        id: "diaper-disadvantages-scrolly",
-        graphic: "diaper-disadvantages",
-        visual: "The environmental cost of disposable diapers: biodegradation time, waste share, diapers per child, AHP tonnage.",
-        steps: [
-          { text: "disposable diapers take 500 years to biodegrade" },
-          { text: "they are very harmful for the environment" },
-          { text: "they end up in landfills or being burned to generate energy" },
-          { text: "**Used diapers, diapers and sanitary napkins make up about 4% of municipal solid waste**" },
-          { text: "**An average child wearing diapers for the first 2.5 years will use between 6000 and 7000 disposable diapers**" },
-          { text: "**absorbent hygiene products (AHP) industry, which currently contributes about 900,000 tons**" },
-        ],
-        underTheHood: {
-          blocks: [{ note: "probably nothing particular to show about under the hood" }],
-        },
-      },
-    ],
-  },
+  // {
+  //   id: "diaper-disadvantages",
+  //   title: "Disposable diaper disadvantages",
+  //   transition: "but ...",
+  //   sections: [
+  //     {
+  //       type: "scrolly",
+  //       id: "diaper-disadvantages-scrolly",
+  //       graphic: "diaper-disadvantages",
+  //       visual: "The environmental cost of disposable diapers: biodegradation time, waste share, diapers per child, AHP tonnage.",
+  //       steps: [
+  //         { text: "disposable diapers take 500 years to biodegrade" },
+  //         { text: "they are very harmful for the environment" },
+  //         { text: "they end up in landfills or being burned to generate energy" },
+  //         { text: "**Used diapers, diapers and sanitary napkins make up about 4% of municipal solid waste**" },
+  //         { text: "**An average child wearing diapers for the first 2.5 years will use between 6000 and 7000 disposable diapers**" },
+  //         { text: "**absorbent hygiene products (AHP) industry, which currently contributes about 900,000 tons**" },
+  //       ],
+  //       underTheHood: {
+  //         blocks: [{ note: "probably nothing particular to show about under the hood" }],
+  //       },
+  //     },
+  //   ],
+  // },
 
   // 3 ────────────────────────────────────────────────────────────────────────
-  {
-    id: "bergamo-circular-economy",
-    title: "Bergamo has circular economy",
-    transition: "and that is why...",
-    sections: [
-      {
-        type: "scrolly",
-        id: "bergamo-circular-economy-scrolly",
-        graphic: "bergamo-circular-economy",
-        visual: "Bergamo circular economy stats.",
-        steps: [
-          { text: "TODO: put bergamo circular eco stats...", note: true },
-          {
-            text: "TODO: what is the goal of the circular economy & what our desktop research found...",
-            note: true,
-          },
-          { text: "this is what we did" },
-        ],
-        underTheHood: {
-          blocks: [
-            {
-              note: "TODO: talk about desktop research and all the info we gathered in week 1 in michael's class about the circular economy and initiatives",
-            },
-            { images: ["Sustainable textile fair & swap party (Riciclo, Riuso, Ricamo, Ricucio), 22 November"] },
-            {
-              text: "we attended the event on Sunday and tried to understand diaper usage and why people use diapers and how many - what's the impact of disposable diapers on the envn",
-            },
-          ],
-        },
-      },
-    ],
-  },
+  // {
+  //   id: "bergamo-circular-economy",
+  //   title: "Bergamo has circular economy",
+  //   transition: "and that is why...",
+  //   sections: [
+  //     {
+  //       type: "scrolly",
+  //       id: "bergamo-circular-economy-scrolly",
+  //       graphic: "bergamo-circular-economy",
+  //       visual: "Bergamo circular economy stats.",
+  //       steps: [
+  //         { text: "TODO: put bergamo circular eco stats...", note: true },
+  //         {
+  //           text: "TODO: what is the goal of the circular economy & what our desktop research found...",
+  //           note: true,
+  //         },
+  //         { text: "this is what we did" },
+  //       ],
+  //       underTheHood: {
+  //         blocks: [
+  //           {
+  //             note: "TODO: talk about desktop research and all the info we gathered in week 1 in michael's class about the circular economy and initiatives",
+  //           },
+  //           { images: ["Sustainable textile fair & swap party (Riciclo, Riuso, Ricamo, Ricucio), 22 November"] },
+  //           {
+  //             text: "we attended the event on Sunday and tried to understand diaper usage and why people use diapers and how many - what's the impact of disposable diapers on the envn",
+  //           },
+  //         ],
+  //       },
+  //     },
+  //   ],
+  // },
 
   // 4 ────────────────────────────────────────────────────────────────────────
   {
     id: "recycling-programme",
-    title: "Introducing a recycling programme",
+    title: "The diaper economy",
     transition: "and so...",
     sections: [
       {
@@ -138,7 +138,7 @@ export const chapters = [
             text: "In order to make the diaper system circular, we propose a recycling programme that collects used diapers and recycles them into new diapers.",
             // New on this card: closes the loop back into manufacturing
             addChains: [["waste collectors", "diaper recycling facility", "diaper manufacturers"]],
-            highlight: ["diaper recycling facility"],
+            highlight: ["waste collectors", "diaper recycling facility", "diaper manufacturers"],
           },
         ],
         center: "diapers", // laid out around diapers: what leads to it on the left, what follows on the right
@@ -239,7 +239,7 @@ export const chapters = [
         type: "figure",
         id: "convenience-priority-figure",
         graphic: "convenience-priority",
-        aspectRatio: "1600 / 1060", // townscape.svg viewBox
+        aspectRatio: "1600 / 1300", // townscape.svg viewBox
         visual: "Mothers' priorities, leading to a cloth diaper subscription service.",
         // Window: { window?, title?, blocks }  (blocks as in underTheHood)
         //   window  fixed window id from townscape-windows.csv (e.g. "R07-F2-W1"); omit for a random one

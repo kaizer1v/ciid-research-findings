@@ -130,6 +130,11 @@ windows: [
 
 Entries without a `window` id get a random window on each page load. Add or remove entries to change how many windows glow.
 
+The SVG is 1600×1300 and has a street along the bottom: a sidewalk, a two-lane road with traffic, and a second
+sidewalk with trees, lamps and a bench. Four front-row houses (R58, R60, R63, R67) were removed and trees put in their
+place, and their rows were removed from `townscape-windows.csv` too. The untouched files are in `src/assets/originals/`.
+If you change the SVG's size, update the section's `aspectRatio` to match its viewBox.
+
 ## Video (section 07)
 
 Section 07's visual is `src/graphics/video.js`. Import the file in `chapters.js` and set it on the section:
