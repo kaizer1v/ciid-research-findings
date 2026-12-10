@@ -116,6 +116,35 @@ above or below it in another row. Wide containers show the flow left to right an
 (such as phones) show it top to bottom. You can drag nodes, and hovering or focusing a node highlights its connections.
 Any section can use the same graphic by registering it under another key.
 
+## Diaper anatomy (section 01)
+
+Section 01's visual is `src/graphics/diaper-anatomy.js`. It shows `src/assets/illustrations/diaper-open.svg` with five
+one-word labels (Refastenable, Stretchy, Absorbent, Leakproof, Soft), each joined by a leader line to the part it
+describes. A step's `features` list brings those labels forward and fades the rest; a step without `features` shows
+them all:
+
+```js
+{ text: "they are leak proof", features: ["leakproof"] },
+```
+
+The labels and their anchor points (in the diaper SVG's 460×470 coordinates) are in `FEATURES` at the top of the file,
+and a section can override them with its own `features` list. There are three layouts (wide, square and tall), chosen
+from the shape of the graphic area.
+
+## Image per step (section 03)
+
+Section 03's visual is `src/graphics/image-steps.js`. Give each step an `image` (import the file at the top of
+`chapters.js`), and the visual cross-fades to it when that step becomes active. A step without an `image` keeps showing
+the previous one.
+
+```js
+import kitchen from "../assets/illustrations/kitchen.svg";
+// ...
+{ text: "Parents ... were too busy to even consider it", image: kitchen },
+```
+
+Use `image: { src, alt }` if the picture carries meaning the step text doesn't; otherwise it's treated as decorative.
+
 ## Townscape (section 06)
 
 Section 06 is a full-width `figure` that uses `src/graphics/townscape.js`. Each entry in the section's `windows`

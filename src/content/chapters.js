@@ -1,8 +1,9 @@
 /**
  * Story content, following the storyboard ("Final storyboard") left to right.
  *
- * Chapter:  { id, title, transition?, sections: Section[] }
+ * Chapter:  { id, title, transition?, backdrop?, sections: Section[] }
  *   transition  lead-in line shown before the chapter ("but ...", "and so ...")
+ *   backdrop    [{ src, width? }] framed images scattered faintly behind the chapter (src/graphics/backdrop.js)
  *
  * Section:  one of
  *   { type: "scrolly", id, graphic, visual?, steps: Step[], underTheHood? }
@@ -11,7 +12,8 @@
  *   graphic  key in src/graphics/index.js
  *   visual   what the visualisation should show (displayed by the placeholder)
  *
- * Step:     { text?, list?, ordered?, note?, visual?, ...anything the graphic needs }
+ * Step:     { text?, list?, ordered?, note?, visual?, image?, ...anything the graphic needs }
+ *   image    picture shown for that step by the "image-steps" graphic (cross-fades between steps)
  *   list     bullet items; an array right after an item becomes its sub-list
  *   note     true = author's TODO note, styled differently
  *   visual   hint for what the visual shows at this step
@@ -22,6 +24,15 @@
  * Text supports **bold** and *italic*.
  */
 import evaluativePrototype from "../assets/evaluative-prototype.mp4";
+import italyMap from "../assets/illustrations/italy.svg";
+import flock from "../assets/illustrations/flock.svg";
+import kitchen from "../assets/illustrations/kitchen.svg";
+import livingRoom from "../assets/illustrations/living-room.svg";
+import children from "../assets/illustrations/children.svg";
+import italyBins from "../assets/illustrations/italy-bins.svg";
+import garbageTruck from "../assets/illustrations/garbage-truck.svg";
+import carRide from "../assets/illustrations/car-ride.svg";
+import sorting from "../assets/illustrations/sorting.svg";
 
 export const chapters = [
   // 1 ────────────────────────────────────────────────────────────────────────
@@ -36,12 +47,13 @@ export const chapters = [
         visual:
           "Product photos (patterned diaper; baby standing by a diaper box) and a diaper illustration with an 'elasticity' callout.",
         steps: [
-          { text: "absorption levels", visual: "diaper illustration — absorbent core" },
+          { text: "absorption levels", features: ["absorbent"] },
           {
             text: "comfort, convenience for the babies (new born + growing up b/w 1 – 3 yo)",
-            visual: "diaper illustration — elasticity callout",
+            features: ["stretchy", "soft", "comfortable", "convenient"],
           },
-          { text: "they are leak proof" },
+          { text: "they are leak proof", features: ["leakproof"] },
+          // no `features`: every label is shown
           { text: "babies are happy 😊 wearing them", visual: "baby photo" },
         ],
         underTheHood: {
@@ -119,8 +131,12 @@ export const chapters = [
   // 4 ────────────────────────────────────────────────────────────────────────
   {
     id: "recycling-programme",
-    title: "The diaper economy",
-    transition: "and so...",
+    title: "Diapers are really hard to recycle",
+    transition: "but...",
+    backdrop: [
+      { src: italyMap, width: 0.26 },
+      { src: flock, width: 0.32 },
+    ],
     sections: [
       {
         // System network graph (src/graphics/network.js) pinned beside the cards
@@ -135,7 +151,7 @@ export const chapters = [
             highlight: [],
           },
           {
-            text: "In order to make the diaper system circular, we propose a recycling programme that collects used diapers and recycles them into new diapers.",
+            text: "In order to make the diaper system circular, Bergamo's recycling programme aims to collect used diapers and recycles them into new diapers.",
             // New on this card: closes the loop back into manufacturing
             addChains: [["waste collectors", "diaper recycling facility", "diaper manufacturers"]],
             highlight: ["waste collectors", "diaper recycling facility", "diaper manufacturers"],
@@ -180,8 +196,8 @@ export const chapters = [
   // 5 ────────────────────────────────────────────────────────────────────────
   {
     id: "evaluating-recycling",
-    title: "Investigated diaper usage and recycling behaviours with families",
-    transition: "so, we proposed this idea and got feedback from people and...",
+    title: "An investigation into diaper usage and recycling behaviours with families",
+    transition: "but how would such a programme work for people...?",
     sections: [
       {
         type: "scrolly",
@@ -191,25 +207,37 @@ export const chapters = [
         steps: [
           {
             text: "Parents expressed interest in the recycling but were too busy to even consider it",
+            image: kitchen,
             ordered: true,
             // list: [
             //   "the diaper recycling programme is “convenient” and easy for people to participate in -",
             //   ["what would they need in order to participate?", "what are the challenges in participating in such a programme?"],
             // ],
           },
-          // { list: ["mother hood is time consuming"] },
-          // { list: ["if there were a recycling programme, it should fit into their busy schedule"] },
-          // {
-          //   list: [
-          //     "**parents make decisions based on child's comfort & an ability to familiarise them to alternatives like cloth diapers**",
-          //   ],
-          // },
           {
-            text: "If there were a recycling programme, it should fit into their busy schedule and be made accessible by provding the tools for them to recycle at home as well as on the move"
+            text: "If there were a recycling programme, it should fit into their busy schedule and be made accessible by provding the tools for them to recycle at home as well as on the move",
+            image: carRide,
           },
           {
-            text: "Parents make decisions based on child's comfort & an ability to familiarise them to alternatives like cloth diapers"
-          }
+            text: "Diapers are relevant topic in our family. It divides our roles as parents - dad manages poop/diapers and I manage other things",
+            image: livingRoom,
+          },
+          {
+            text: "Parents make decisions based on child's comfort & an ability to familiarise them to alternatives like cloth diapers",
+            image: children,
+          },
+          {
+            text: "Municipality provides bins - but not enough to dispose all diapers",
+            image: italyBins,
+          },
+          {
+            text: "Collecting these bins is near impossible showing locations of pick-up points is not helping",
+            image: garbageTruck,
+          },
+          {
+            text: "Separating out diapers and wet-wipes is a challenging because the needs of the recycling are specific",
+            image: sorting,
+          },
         ],
         underTheHood: {
           blocks: [
@@ -230,8 +258,8 @@ export const chapters = [
   // 6 ────────────────────────────────────────────────────────────────────────
   {
     id: "convenience-priority",
-    title: "Convenience is top priority",
-    transition: "but we learnt that...",
+    title: "Convenience is top priority, even for environmentally conscious parents",
+    transition: "and we learnt that...",
     sections: [
       {
         // Full-width figure, no step cards. Each entry in `windows` is one glowing window
@@ -257,8 +285,8 @@ export const chapters = [
             ],
           },
           {
-            title: "Convenience is the top priority",
-            blocks: [{ text: "convenience is the top priority for mothers" }],
+            title: "An additional responsibility",
+            blocks: [{ text: "...a recycling programme is something I would be like, but it is also additional responsbility to gather bins and hand it over to a recycler. Maybe if they buy me the bin & pick them up, it could be nice" }],
           },
           {
             title: "We interviewed mothers",

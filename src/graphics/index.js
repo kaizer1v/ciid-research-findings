@@ -15,14 +15,16 @@ import { visualPlaceholder } from "./visual-placeholder.js";
 import { townscapeGraphic } from "./townscape.js";
 import { networkGraphic } from "./network.js";
 import { videoGraphic } from "./video.js";
+import { diaperAnatomyGraphic } from "./diaper-anatomy.js";
+import { imageStepsGraphic } from "./image-steps.js";
 
 export const graphics = {
   // Story sections (in order)
-  "diaper-benefits": visualPlaceholder,
+  "diaper-benefits": diaperAnatomyGraphic,
   "diaper-disadvantages": visualPlaceholder,
   "bergamo-circular-economy": visualPlaceholder,
   "recycling-programme": networkGraphic,
-  "evaluating-recycling": visualPlaceholder,
+  "evaluating-recycling": imageStepsGraphic, // one image per step (step.image)
   "convenience-priority": townscapeGraphic,
   "convenience-vs-env": videoGraphic,
   "future-direction": visualPlaceholder,

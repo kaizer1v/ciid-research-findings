@@ -54,8 +54,11 @@ function renderMedia(parent, media, kind) {
   if (media.caption) fig.append("figcaption").html(md(media.caption));
 }
 
-export function openHood(title, hood) {
+/** `opener` (optional) is the element that opened the dialog; the dialog takes its colour. */
+export function openHood(title, hood, opener) {
   const dlg = ensureDialog();
+  const accent = opener && getComputedStyle(opener).getPropertyValue("--accent").trim();
+  dlg.style("--accent", accent || null);
   dlg.select(".hood__title").text(title ?? "");
   const body = dlg.select(".hood__body").html("");
 
@@ -82,5 +85,5 @@ export function hoodButton(parent, title, hood) {
     .attr("class", "hood-button")
     .attr("aria-haspopup", "dialog")
     .html(`<span aria-hidden="true">⚙</span> Under the hood`)
-    .on("click", () => openHood(title, hood));
+    .on("click", (event) => openHood(title, hood, event.currentTarget));
 }

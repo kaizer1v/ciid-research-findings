@@ -30,9 +30,9 @@ const allWindows = d3.csvParse(windowsCsv, d3.autoType);
 const byId = new Map(allWindows.map((w) => [w.window_id, w]));
 
 /** Pair each content entry with a window: its fixed one, else a random unused one. */
-function assignWindows(entries, exists) {
+function assignWindows(entries, exists, inView) {
   const used = new Set(entries.map((e) => e.window).filter(Boolean));
-  const pool = d3.shuffle(allWindows.filter((w) => exists(w.window_id) && !used.has(w.window_id)));
+  const pool = d3.shuffle(allWindows.filter((w) => exists(w.window_id) && inView(w) && !used.has(w.window_id)));
   return entries.map((entry) => {
     if (entry.window && !exists(entry.window)) console.warn(`townscape: no window "${entry.window}"`);
     const w = entry.window && exists(entry.window) ? byId.get(entry.window) : pool.shift();
@@ -44,6 +44,11 @@ export function townscapeGraphic(container, { section } = {}) {
   const root = container.append("div").attr("class", "townscape").html(svgMarkup);
   const svg = root.select("svg").attr("width", null).attr("height", null).attr("preserveAspectRatio", "xMidYMid meet");
   const exists = (id) => byId.has(id) && !svg.select(`#${id}`).empty();
+  // Some houses run past the edges of the drawing and get clipped: random picks stay well inside
+  const [vx, vy, vw, vh] = (svg.attr("viewBox") ?? "0 0 1e9 1e9").split(/[\s,]+/).map(Number);
+  const EDGE = 40;
+  const inView = (w) =>
+    w.center_x > vx + EDGE && w.center_x < vx + vw - EDGE && w.center_y > vy + EDGE && w.center_y < vy + vh - EDGE;
 
   const entries =
     section?.windows ??
@@ -52,11 +57,11 @@ export function townscapeGraphic(container, { section } = {}) {
       : []);
   const fallbackTitle = section?.hoodTitle ?? "";
 
-  const assigned = assignWindows(entries, exists).filter((d) => d.w);
+  const assigned = assignWindows(entries, exists, inView).filter((d) => d.w);
 
   assigned.forEach(({ entry, w }) => {
     const title = entry.title ?? fallbackTitle;
-    const open = () => openHood(title, entry);
+    const open = (event) => openHood(title, entry, event?.currentTarget);
     const rect = svg.select(`#${w.window_id}`);
     rect.select("title").text(title || "Under the hood");
     rect
@@ -69,7 +74,7 @@ export function townscapeGraphic(container, { section } = {}) {
       .on("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          open();
+          open(event);
         }
       });
   });
