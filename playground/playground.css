@@ -91,3 +91,6 @@ body[data-mode="scroll"] .pg-step-only { display: none; }
 
 /* Scroll mode: the section's sticky offset sits below the toolbar */
 .pg-scroll-only .scrolly__graphic { top: 4rem; height: calc(100vh - 6rem); }
+
+/* Keep the story's "Under the hood" button styling inside the playground toolbar */
+.pg .hood-button { background: #2b2b2b; color: #fff; border: none; border-radius: 999px; }

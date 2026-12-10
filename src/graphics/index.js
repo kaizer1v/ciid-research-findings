@@ -2,15 +2,31 @@
  * Graphic registry. A scrolly section's `graphic` key picks a factory here.
  *
  * A graphic factory has the shape:
- *   (container: d3.Selection<HTMLElement>) => {
+ *   (container: d3.Selection<HTMLElement>, context: { section?, key? }) => {
  *     update(step, index): void   // called when a step becomes active
  *     resize?(): void             // called on window resize
  *   }
  *
- * To add a graphic: create src/graphics/my-chart.js and register it below.
+ * Every story section has its own key. They all point at the placeholder for now:
+ * to build one, create src/graphics/<key>.js and swap it in below.
  */
 import { placeholderGraphic } from "./placeholder.js";
+import { visualPlaceholder } from "./visual-placeholder.js";
+import { townscapeGraphic } from "./townscape.js";
+import { networkGraphic } from "./network.js";
+import { videoGraphic } from "./video.js";
 
 export const graphics = {
-  placeholder: placeholderGraphic,
+  // Story sections (in order)
+  "diaper-benefits": visualPlaceholder,
+  "diaper-disadvantages": visualPlaceholder,
+  "bergamo-circular-economy": visualPlaceholder,
+  "recycling-programme": networkGraphic,
+  "evaluating-recycling": visualPlaceholder,
+  "convenience-priority": townscapeGraphic,
+  "convenience-vs-env": videoGraphic,
+  "future-direction": visualPlaceholder,
+
+  // Examples
+  "example-bars": placeholderGraphic,
 };

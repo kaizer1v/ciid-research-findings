@@ -1,0 +1,86 @@
+import * as d3 from "d3";
+import { md, listHtml } from "./richtext.js";
+
+/**
+ * "Under the hood" dialog. One shared native <dialog>, filled on open.
+ *
+ * Content shape (section.underTheHood):
+ *   { blocks: Block[] }
+ * Block, one of:
+ *   { text: "..." }                       paragraph (**bold**, *italic*)
+ *   { note: "..." }                       author's note / TODO (shown as a note)
+ *   { list: [...], ordered? }             bullet / numbered list (nested arrays = sub-lists)
+ *   { images: [Media | string, ...] }     row of images (string = caption)
+ *   { video: Media | string }             video
+ * Media: { caption, src?, alt? }  — without src a placeholder is shown.
+ */
+let dialog;
+
+function ensureDialog() {
+  if (dialog) return dialog;
+  dialog = d3.select("body").append("dialog").attr("class", "hood").attr("aria-labelledby", "hood-title");
+  const header = dialog.append("header").attr("class", "hood__header");
+  header.append("span").attr("class", "hood__badge").text("Under the hood");
+  header.append("h2").attr("id", "hood-title").attr("class", "hood__title");
+  header
+    .append("button")
+    .attr("class", "hood__close")
+    .attr("aria-label", "Close")
+    .html("&times;")
+    .on("click", () => dialog.node().close());
+  dialog.append("div").attr("class", "hood__body");
+
+  // Click on the backdrop closes the dialog
+  dialog.on("click", (event) => {
+    if (event.target === dialog.node()) dialog.node().close();
+  });
+  return dialog;
+}
+
+const asMedia = (m) => (typeof m === "string" ? { caption: m } : m);
+
+function renderMedia(parent, media, kind) {
+  const fig = parent.append("figure").attr("class", `hood__media hood__media--${kind}`);
+  if (media.src && kind === "image") {
+    fig.append("img").attr("src", media.src).attr("alt", media.alt ?? media.caption ?? "");
+  } else if (media.src && kind === "video") {
+    fig.append("video").attr("src", media.src).attr("controls", true);
+  } else {
+    fig
+      .append("div")
+      .attr("class", "hood__placeholder")
+      .text(kind === "video" ? "▶ Video placeholder" : "Image placeholder");
+  }
+  if (media.caption) fig.append("figcaption").html(md(media.caption));
+}
+
+export function openHood(title, hood) {
+  const dlg = ensureDialog();
+  dlg.select(".hood__title").text(title ?? "");
+  const body = dlg.select(".hood__body").html("");
+
+  (hood?.blocks ?? []).forEach((block) => {
+    if (block.text) body.append("p").html(md(block.text));
+    if (block.note) body.append("p").attr("class", "hood__note").html(md(block.note));
+    if (block.list) body.append("div").attr("class", "hood__list").html(listHtml(block.list, block.ordered));
+    if (block.images) {
+      const row = body.append("div").attr("class", "hood__row");
+      block.images.map(asMedia).forEach((m) => renderMedia(row, m, "image"));
+    }
+    if (block.video) renderMedia(body.append("div").attr("class", "hood__row"), asMedia(block.video), "video");
+  });
+
+  dlg.node().showModal();
+  body.node().scrollTop = 0;
+}
+
+/** Appends an "Under the hood" button that opens the dialog. */
+export function hoodButton(parent, title, hood) {
+  return parent
+    .append("button")
+    .attr("type", "button")
+    .attr("class", "hood-button")
+    .attr("aria-haspopup", "dialog")
+    .html(`<span aria-hidden="true">⚙</span> Under the hood`)
+    .on("click", () => openHood(title, hood));
+}

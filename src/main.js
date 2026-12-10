@@ -8,12 +8,18 @@ const story = d3.select("#story");
 const instances = [];
 
 // ---- Render chapters & sections from config --------------------------------
-chapters.forEach((chapter) => {
+chapters.forEach((chapter, i) => {
+  if (chapter.transition) {
+    story.append("p").attr("class", "transition").text(chapter.transition);
+  }
+
   const chapterEl = story.append("section").attr("class", "chapter").attr("id", chapter.id);
-  chapterEl.append("h2").attr("class", "chapter__title").text(chapter.title);
+  const header = chapterEl.append("header").attr("class", "chapter__header");
+  header.append("span").attr("class", "chapter__number").text(String(i + 1).padStart(2, "0"));
+  header.append("h2").attr("class", "chapter__title").text(chapter.title);
 
   chapter.sections.forEach((section) => {
-    const { graphic } = renderSection(chapterEl, section);
+    const { graphic } = renderSection(chapterEl, { hoodTitle: chapter.title, ...section });
     if (graphic) instances.push(graphic);
   });
 });

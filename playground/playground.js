@@ -1,7 +1,9 @@
 import * as d3 from "d3";
 import { chapters } from "../src/content/chapters.js";
 import { graphics } from "../src/graphics/index.js";
-import { renderScrolly } from "../src/sections.js";
+import { renderScrolly, renderFigure } from "../src/sections.js";
+import { hoodButton } from "../src/hood.js";
+import { stepHtml } from "../src/richtext.js";
 import "../src/styles/main.css";
 import "./playground.css";
 
@@ -10,15 +12,17 @@ const experimentModules = import.meta.glob("./experiments/*.js", { eager: true }
 
 const entries = [
   // Scrolly sections exactly as defined in the story config
-  ...chapters.flatMap((ch) =>
+  ...chapters.flatMap((ch, i) =>
     ch.sections
-      .filter((s) => s.type === "scrolly")
+      .filter((s) => s.type === "scrolly" || s.type === "figure")
       .map((s) => ({
         id: `section:${s.id}`,
         group: "Sections",
-        label: `${s.id} (${s.graphic})`,
+        label: `${i + 1}. ${ch.title}`,
+        key: s.graphic,
         factory: graphics[s.graphic],
-        steps: s.steps,
+        steps: s.steps?.length ? s.steps : [{}],
+        section: { hoodTitle: ch.title, ...s },
       }))
   ),
   // Every registered graphic, with its optional demoSteps
@@ -26,6 +30,7 @@ const entries = [
     id: `graphic:${key}`,
     group: "Graphics",
     label: key,
+    key,
     factory,
     steps: factory.demoSteps ?? [{ text: "Default" }],
   })),
@@ -36,6 +41,7 @@ const entries = [
       id: `experiment:${name}`,
       group: "Experiments",
       label: mod.title ?? name,
+      key: name,
       factory: mod.default,
       steps: mod.steps ?? [{ text: "Default" }],
     };
@@ -91,6 +97,7 @@ function mount() {
   current = null;
   stage.html("");
   scrollHost.html("");
+  d3.select("#pg-hood").html("");
 
   const e = entry();
   d3.select("body").attr("data-mode", state.mode);
@@ -107,10 +114,13 @@ function mount() {
 
   try {
     if (state.mode === "scroll") {
-      current = renderScrolly(scrollHost, { id: "pg-scrolly", steps: e.steps }, e.factory);
+      const section = e.section ?? { graphic: e.key, steps: e.steps };
+      const render = section.type === "figure" ? renderFigure : renderScrolly;
+      current = render(scrollHost, { ...section, id: "pg-scrolly" }, e.factory);
     } else {
       applySize();
-      const graphic = e.factory(stage);
+      const graphic = e.factory(stage, { section: e.section, key: e.key });
+      if (e.section?.underTheHood) hoodButton(d3.select("#pg-hood"), e.section.hoodTitle, e.section.underTheHood);
       current = { graphic, destroy: () => stage.html("") };
       state.step = Math.min(state.step, e.steps.length - 1);
       renderStepControls();
@@ -146,7 +156,7 @@ function goTo(index) {
     console.error(err);
   }
   d3.select("#pg-steps").selectAll("button").classed("is-active", (_, i) => i === state.step);
-  d3.select("#pg-step-text").text(step.text ?? "");
+  d3.select("#pg-step-text").html(stepHtml(step));
   d3.select("#pg-step-json").text(JSON.stringify(step, null, 2));
   saveState();
 }
