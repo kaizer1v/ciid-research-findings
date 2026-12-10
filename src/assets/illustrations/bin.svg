@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" width="300" height="380" role="img" aria-labelledby="bin-title">
+  <title id="bin-title">A mesh wastebasket with an arrow pointing into it</title>
+  <defs>
+    <!-- a slight wobble so the lines look hand drawn -->
+    <filter id="wobble-bin" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#wobble-bin)" fill="none" stroke="#221E1F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<clipPath id="bin-mesh-clip"><path d="M46,134 L254,134 L232,346 C196,356 104,356 68,346 Z"/></clipPath><path d="M46,134 L254,134 L232,346 C196,356 104,356 68,346 Z" fill="#fff" /><path d="M-260,110 L0,370 M-226,110 L34,370 M-192,110 L68,370 M-158,110 L102,370 M-124,110 L136,370 M-90,110 L170,370 M-56,110 L204,370 M-22,110 L238,370 M12,110 L272,370 M46,110 L306,370 M80,110 L340,370 M114,110 L374,370 M148,110 L408,370 M182,110 L442,370 M216,110 L476,370 M250,110 L510,370 M284,110 L544,370 M0,110 L-260,370 M34,110 L-226,370 M68,110 L-192,370 M102,110 L-158,370 M136,110 L-124,370 M170,110 L-90,370 M204,110 L-56,370 M238,110 L-22,370 M272,110 L12,370 M306,110 L46,370 M340,110 L80,370 M374,110 L114,370 M408,110 L148,370 M442,110 L182,370 M476,110 L216,370 M510,110 L250,370 M544,110 L284,370 " fill="none" stroke-width="3" clip-path="url(#bin-mesh-clip)"/><path d="M46,134 L254,134 L232,346 C196,356 104,356 68,346 Z" fill="none" /><path d="M70,332 C112,342 188,342 230,332" fill="none" /><ellipse cx="150" cy="134" rx="110" ry="16" fill="#fff" /><ellipse cx="150" cy="136" rx="96" ry="9" fill="#221E1F" stroke="none"/><path d="M262,22 C214,22 170,40 154,96" fill="none" stroke-width="6"/><path d="M154.0,96.0 L171.8,79.9" fill="none" stroke-width="6"/><path d="M154.0,96.0 L147.4,72.9" fill="none" stroke-width="6"/>
+  </g>
+</svg>
