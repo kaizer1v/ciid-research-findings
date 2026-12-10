@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playground · CIID Research Findings</title>
+  </head>
+  <body class="pg">
+    <aside class="pg-sidebar">
+      <h1 class="pg-sidebar__title">Playground</h1>
+      <nav id="pg-list"></nav>
+      <p class="pg-sidebar__hint">← → step · R replay</p>
+    </aside>
+
+    <main class="pg-main">
+      <div class="pg-toolbar">
+        <div class="pg-toolbar__group" role="group" aria-label="Mode">
+          <button data-mode="step">Step</button>
+          <button data-mode="scroll">Scroll</button>
+        </div>
+        <div class="pg-toolbar__group pg-step-only">
+          <button id="pg-prev" aria-label="Previous step">←</button>
+          <span id="pg-steps"></span>
+          <button id="pg-next" aria-label="Next step">→</button>
+          <button id="pg-replay" title="Re-mount and replay from step 1">Replay</button>
+        </div>
+        <div class="pg-toolbar__group pg-step-only" role="group" aria-label="Frame size">
+          <button data-size="375x667">Mobile</button>
+          <button data-size="768x600">Tablet</button>
+          <button data-size="960x600">Desktop</button>
+          <span id="pg-size" class="pg-muted"></span>
+        </div>
+      </div>
+
+      <div class="pg-step-only">
+        <div id="pg-stage" class="pg-stage"></div>
+        <p id="pg-step-text" class="pg-step-text"></p>
+        <details class="pg-inspect">
+          <summary>Current step object</summary>
+          <pre id="pg-step-json"></pre>
+        </details>
+      </div>
+
+      <div id="pg-scroll" class="pg-scroll-only"></div>
+    </main>
+
+    <script type="module" src="./playground.js"></script>
+  </body>
+</html>

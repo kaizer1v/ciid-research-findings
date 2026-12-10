@@ -59,3 +59,10 @@ export function placeholderGraphic(container) {
     },
   };
 }
+
+// Optional: steps the playground uses when previewing this graphic on its own.
+placeholderGraphic.demoSteps = [
+  { text: "Ascending", state: "a" },
+  { text: "Descending", state: "b" },
+  { text: "Flat", state: "c" },
+];
