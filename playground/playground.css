@@ -94,4 +94,4 @@ body[data-mode="scroll"] .pg-step-only { display: none; }
 .pg-scroll-only .scrolly__graphic { top: 4rem; height: calc(100vh - 6rem); }
 
 /* Keep the story's "Under the hood" button styling inside the playground toolbar */
-.pg .hood-button { background: var(--sun); color: var(--ink); border: 2.5px solid var(--ink); border-radius: 999px; }
+.pg .hood-button { background: var(--sun); border: 2.5px solid var(--ink); border-radius: 50%; }

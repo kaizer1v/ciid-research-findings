@@ -1,5 +1,6 @@
 import * as d3 from "d3";
 import { md, listHtml } from "./richtext.js";
+import diaperIcon from "./assets/illustrations/diaper.svg";
 
 /**
  * "Under the hood" dialog. One shared native <dialog>, filled on open.
@@ -61,8 +62,15 @@ export function openHood(title, hood, opener) {
   dlg.style("--accent", accent || null);
   dlg.select(".hood__title").text(title ?? "");
   const body = dlg.select(".hood__body").html("");
+  renderBlocks(body, hood?.blocks);
 
-  (hood?.blocks ?? []).forEach((block) => {
+  dlg.node().showModal();
+  body.node().scrollTop = 0;
+}
+
+/** Renders content blocks (see the top of this file) into a d3 selection. */
+export function renderBlocks(body, blocks = []) {
+  blocks.forEach((block) => {
     if (block.text) body.append("p").html(md(block.text));
     if (block.note) body.append("p").attr("class", "hood__note").html(md(block.note));
     if (block.list) body.append("div").attr("class", "hood__list").html(listHtml(block.list, block.ordered));
@@ -72,18 +80,17 @@ export function openHood(title, hood, opener) {
     }
     if (block.video) renderMedia(body.append("div").attr("class", "hood__row"), asMedia(block.video), "video");
   });
-
-  dlg.node().showModal();
-  body.node().scrollTop = 0;
 }
 
-/** Appends an "Under the hood" button that opens the dialog. */
+/** Appends an "Under the hood" button that opens the dialog: an icon (the diaper), labelled for screen readers. */
 export function hoodButton(parent, title, hood) {
   return parent
     .append("button")
     .attr("type", "button")
     .attr("class", "hood-button")
     .attr("aria-haspopup", "dialog")
-    .html(`<span aria-hidden="true">⚙</span> Under the hood`)
+    .attr("aria-label", "Under the hood")
+    .attr("title", "Under the hood")
+    .html(`<img src="${diaperIcon}" alt="" aria-hidden="true">`)
     .on("click", (event) => openHood(title, hood, event.currentTarget));
 }

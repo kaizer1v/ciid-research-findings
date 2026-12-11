@@ -42,7 +42,7 @@ Shapes follow a "sticker" style that matches the line illustrations: 2.5px ink b
 
 ## Illustrations
 
-Illustrations live in `src/assets/illustrations/` (diaper, diaper-open, mother, children, kitchen, living-room, flock, italy, italy-bins, bin, garbage-truck, car-ride, sorting, cloth-diaper, washing-machine). They follow the hand-drawn "peeps" line style of `src/assets/sample_person.svg`. Keep new ones consistent with these rules.
+Illustrations live in `src/assets/illustrations/` (diaper, diaper-open, mother, children, kitchen, living-room, flock, italy, italy-bins, bin, garbage-truck, car-ride, sorting, cloth-diaper, washing-machine, pheromone-mound, collection-route, ants, bulb). They follow the hand-drawn "peeps" line style of `src/assets/sample_person.svg`. Keep new ones consistent with these rules.
 
 **Line and fill**
 
@@ -78,3 +78,9 @@ Illustrations live in `src/assets/illustrations/` (diaper, diaper-open, mother, 
 - Signs and symbols (`car-ride.svg`) follow the same rules: the "no diaper" sign is a no-parking-style prohibition sign, with a tomato (`--tomato`) ring and slash over the closed diaper from `diaper.svg`, outlined in ink. It is the only colour in the picture, so it is what the eye lands on.
 - Reuse drawings rather than redrawing them. `sorting.svg` puts the closed diaper (`diaper.svg`) and a crumpled paper ball over two copies of the mesh bin (`bin.svg`), with the same curved arrows and open chevron heads. Each bin copy needs its own clip-path id.
 - Tell similar objects apart by their details, not by colour. `cloth-diaper.svg` keeps the disposable diaper's silhouette but has rounded snap-on wings, snap buttons, dashed stitching and a polka-dot print instead of tape tabs and stars. Drawings used small (the diapers tumbling in `washing-machine.svg`) use a simplified version with fewer, bigger marks, so they don't turn into dark clumps.
+- Sketches with labels or notes (`pheromone-mound.svg`, `collection-route.svg`) drop the writing and the leader lines that pointed to it. Keep only the drawing, so the illustration works next to any text.
+- A magnified detail is a lens: a white circle with a 5px ring, showing the same drawing scaled up and clipped to the circle (the mound's ticked shell). Scale the stroke down inside the lens so its lines keep the normal weight.
+- Textures are repeated short ink marks: ticks between two parallel edge lines, short dashes scattered inside a shape (kept clear of the subject), and broken rings around a centre. The subject (the mound's gland) is the one sun-coloured shape.
+- Animals from photos (`ants.svg`, from a macro photo of ants on food) become one simple repeated figure: an ant seen from above, with ink head, thorax and gaster, white shine marks, elbowed antennae and six jointed legs. Ants in the out-of-focus background are faded to 40%. The surface they're on is a white shape that runs off the edge of the picture, outlined only along its top.
+- Choices and comparisons (`collection-route.svg`, from the route-optimisation sketch): the chosen path is a solid 6px arrow and the rejected one a thin dotted arrow. Small round badges with a plus or minus mark "more" and "less" without words. The truck is reused from `garbage-truck.svg` (`garbage_truck_parts()` in the generator), and factories are a sawtooth roof with a chimney, a smoke curl and solid ink windows.
+- Icons (`bulb.svg`, the lit bulb on the chapter 03 cards via `step.icon`) are one object at 5px with the wobble filter. The bulb's glass is the single `--sun` shape, with a white shine stroke, an open ink filament, a white screw base with curved thread lines, and short ink rays for the light.

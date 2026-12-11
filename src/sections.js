@@ -48,7 +48,8 @@ export function renderScrolly(parent, section, factory = graphics[section.graphi
     return { destroy: () => el.remove() };
   }
 
-  const graphic = factory(vizEl, { section, key: section.graphic });
+  // stepEls lets a graphic bring a step into view itself (e.g. the video, as it plays)
+  const graphic = factory(vizEl, { section, key: section.graphic, stepEls: steps.nodes() });
   const stopObserving = observeSteps(steps.nodes(), {
     offset: 0.6,
     onEnter(_, index) {
@@ -116,12 +117,23 @@ export function renderCards(parent, section) {
     .selectAll("li")
     .data(section.steps)
     .join("li")
-    .attr("class", (d, i) => `cards__item cards__item--from-${enterFrom(d, i)}`)
+    .attr("class", (d, i) => `cards__item cards__item--from-${enterFrom(d, i)}${bubbles && d.image ? " has-art" : ""}`)
     .style("--i", (_, i) => i);
   cards
     .append("div")
     .attr("class", (d) => `step__card${d.note ? " step__card--note" : ""}`)
     .html((d, i) => (bubbles ? "" : `<span class="cards__number" aria-hidden="true">${i + 1}</span>`) + stepHtml(d));
+
+  // Bubbles: a step's `image` sits in the open space beside its bubble (decorative)
+  if (bubbles) {
+    cards
+      .filter((d) => d.image)
+      .append("img")
+      .attr("class", "cards__art")
+      .attr("src", (d) => d.image.src ?? d.image)
+      .attr("alt", (d) => d.image.alt ?? "")
+      .attr("loading", "lazy");
+  }
 
   if (section.underTheHood) {
     hoodButton(el.append("div").attr("class", "cards__hood"), section.hoodTitle, section.underTheHood);

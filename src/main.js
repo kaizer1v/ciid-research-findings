@@ -16,7 +16,13 @@ const instances = [];
 // ---- Render chapters & sections from config --------------------------------
 chapters.forEach((chapter, i) => {
   if (chapter.transition) {
-    story.append("p").attr("class", ["transition", chapter.transitionClass].filter(Boolean).join(" ")).style("--accent", chapterColor(i)).text(chapter.transition);
+    const row = story.append("div").attr("class", "transition-row").style("--accent", chapterColor(i));
+    const art = chapter.transitionArt;
+    if (art) {
+      row.classed(`has-art transition-row--${art.side === "right" ? "right" : "left"}`, true);
+      row.append("img").attr("class", "transition-row__art").attr("src", art.src).attr("alt", "").attr("aria-hidden", "true");
+    }
+    row.append("p").attr("class", ["transition", chapter.transitionClass].filter(Boolean).join(" ")).text(chapter.transition);
   }
 
   const chapterEl = story

@@ -24,7 +24,7 @@ export const graphics = {
   "diaper-disadvantages": visualPlaceholder,
   "bergamo-circular-economy": visualPlaceholder,
   "recycling-programme": networkGraphic,
-  "evaluating-recycling": imageStepsGraphic, // one image per step (step.image)
+  "evaluating-recycling": townscapeGraphic, // speech bubbles from windows (step.windows); imageStepsGraphic shows step.image instead
   "convenience-priority": townscapeGraphic,
   "convenience-vs-env": videoGraphic,
 

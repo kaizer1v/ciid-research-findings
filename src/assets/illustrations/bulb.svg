@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" width="200" height="220" role="img" aria-labelledby="bulb-title">
+  <title id="bulb-title">A lit light bulb with rays around it</title>
+  <defs>
+    <!-- a slight wobble so the lines look hand drawn -->
+    <filter id="wobble-bulb" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="2.5"/>
+    </filter>
+  </defs>
+  <g filter="url(#wobble-bulb)" fill="none" stroke="#221E1F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- rays: short ink strokes, the light -->
+    <path d="M32.0,92.0 L12.0,92.0 M42.3,56.0 L23.7,44.3 M70.2,30.9 L61.4,12.9 M100.0,26.0 L100.0,6.0 M129.8,30.9 L138.6,12.9 M157.7,56.0 L176.3,44.3 M168.0,92.0 L188.0,92.0"/>
+    <!-- glass: the one sun-coloured shape -->
+    <path d="M78,160 C78,138 48,124 48,92 C48,62 72,40 100,40 C128,40 152,62 152,92 C152,124 122,138 122,160 Z" fill="#FFC83D"/>
+    <!-- shine -->
+    <path d="M66,90 C66,74 74,62 88,56" stroke="#fff" stroke-width="6"/>
+    <!-- filament: two supports and a coil, left a little open -->
+    <path d="M90,158 L92,114 M110,158 L108,114" stroke-width="4"/>
+    <path d="M92,114 C92,100 99,98 100,108 C101,98 108,100 108,114" stroke-width="4"/>
+    <!-- screw base -->
+    <path d="M76,160 L124,160 L122,196 L78,196 Z" fill="#fff"/>
+    <path d="M77,172 C92,176 108,176 123,172 M78,184 C92,188 108,188 122,184" stroke-width="4"/>
+    <!-- contact -->
+    <path d="M88,196 C89,210 111,210 112,196 Z" fill="#221E1F"/>
+  </g>
+</svg>

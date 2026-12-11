@@ -4,8 +4,10 @@
  * Chapter:  { id, title, transition?, transitionClass?, backdrop?, sections: Section[] }
  *   title       ==word== highlights a word as a sticker (like the hero's "circular")
  *   transition  lead-in line shown before the chapter ("but ...", "and so ...")
- *   transitionClass  extra class(es) on that line, e.g. "transition--big"
+ *   transitionClass  extra class(es) on that line, e.g. for a one-off variant
  *   backdrop    [{ src, width? }] framed images scattered faintly behind the chapter (src/graphics/backdrop.js)
+ *   transitionArt  { src, side?: "left" | "right" } illustration beside the transition line, in the gap
+ *                  before the chapter (outside its panel)
  *
  * Section:  one of
  *   { type: "scrolly", id, graphic, visual?, steps: Step[], underTheHood? }
@@ -13,7 +15,8 @@
  *   { type: "figure",  id, graphic, aspectRatio?, underTheHood?, ... }   full-width graphic, no steps
  *   { type: "cards",   id, steps: Step[], underTheHood? }   all step cards side by side, no graphic;
  *                      they slide in on arrival (step.enter: "left" | "right" | "bottom" to choose)
- *                      layout: "bubbles" shows them as full-width speech bubbles, alternating left/right
+ *                      layout: "bubbles" shows them as full-width speech bubbles, alternating left/right;
+ *                      a step's `image` is then drawn beside its bubble, on the other side
  *   graphic  key in src/graphics/index.js
  *   visual   what the visualisation should show (displayed by the placeholder)
  *
@@ -21,6 +24,7 @@
  *   image    picture shown for that step by the "image-steps" graphic (cross-fades between steps)
  *   list     bullet items; an array right after an item becomes its sub-list
  *   note     true = author's TODO note, styled differently
+ *   icon     small illustration stuck on the card's top-left corner
  *   visual   hint for what the visual shows at this step
  *
  * underTheHood: { blocks: [{ text } | { note } | { images: [..] } | { video }] }
@@ -32,12 +36,17 @@ import evaluativePrototype from "../assets/evaluative-prototype.mp4";
 import italyMap from "../assets/illustrations/italy.svg";
 import flock from "../assets/illustrations/flock.svg";
 import kitchen from "../assets/illustrations/kitchen.svg";
+import pheromoneMound from "../assets/illustrations/pheromone-mound.svg";
+import ants from "../assets/illustrations/ants.svg";
+import collectionRoute from "../assets/illustrations/collection-route.svg";
 import livingRoom from "../assets/illustrations/living-room.svg";
 import children from "../assets/illustrations/children.svg";
 import italyBins from "../assets/illustrations/italy-bins.svg";
 import garbageTruck from "../assets/illustrations/garbage-truck.svg";
 import carRide from "../assets/illustrations/car-ride.svg";
 import sorting from "../assets/illustrations/sorting.svg";
+import clothDiaper from "../assets/illustrations/cloth-diaper.svg";
+import bulb from "../assets/illustrations/bulb.svg";
 
 export const chapters = [
   // 1 ────────────────────────────────────────────────────────────────────────
@@ -137,11 +146,8 @@ export const chapters = [
   {
     id: "recycling-programme",
     transition: "...because of this, diapers are ubiquitous",
+    transitionArt: { src: pheromoneMound, side: "left" },
     title: "and diapers are really hard to recycle",
-    backdrop: [
-      { src: italyMap, width: 0.26 },
-      { src: flock, width: 0.32 },
-    ],
     sections: [
       {
         // System network graph (src/graphics/network.js) pinned beside the cards
@@ -203,17 +209,41 @@ export const chapters = [
     id: "evaluating-recycling",
     title: "An investigation into diaper usage and recycling behaviours and alternatives",
     transition: "but how would such a programme work for people...?",
+    transitionArt: { src: flock, side: "right" },
     sections: [
       {
         type: "scrolly",
         id: "evaluating-recycling-scrolly",
         graphic: "evaluating-recycling",
         visual: "What participation in a recycling programme would need, and what mothers told us.",
+        // step.windows: two lit windows in the townscape, each with a speech bubble
+        //   Window: { window?, title?, blocks }  (blocks as in underTheHood)
+        //   window  fixed window id from townscape-windows.csv (e.g. "R07-F2-W1"); omit for a random one
+        // step.image is used only if the graphic is switched back to the image-steps one
         steps: [
           {
-            text: "Parents expressed interest in the recycling but were too busy to even consider it",
+            text: "Motherhood is busy, overwhelming and all consuming",
             image: kitchen,
+            icon: bulb,
             ordered: true,
+            windows: [
+              { title: "Naomi, mom of 6 month old on maternity leave", blocks: [{ text: "Thank God she slept one hour and a half, so I'm. It was possible to to for me to build [furniture]…I can set up goals, but I have to be aware that the goals might not be reached." }] },
+              {
+                title: "Alessia, mother of two",
+                blocks: [
+                  { text: "…my life for me nowadays it's being a mom. At the morning, I work only five hours part-time work, and let's say all the time after my work, it's about my [daughter], family, house, these things." },
+                  // {
+                  //   list: [
+                  //     "feeling of joyfulness but exhaustion",
+                  //     "visibility & operating in short term plans/goals",
+                  //     "needs rest & sleep",
+                  //     "multi-tasker to finish chores",
+                  //     "making decisions based off of their child's needs",
+                  //   ],
+                  // },
+                ],
+              },
+            ],
             // list: [
             //   "the diaper recycling programme is “convenient” and easy for people to participate in -",
             //   ["what would they need in order to participate?", "what are the challenges in participating in such a programme?"],
@@ -222,27 +252,97 @@ export const chapters = [
           {
             text: "If there were a recycling programme, it should fit into their busy schedule and be made accessible by provding the tools for them to recycle at home as well as on the move",
             image: carRide,
+            icon: bulb,
+            windows: [
+              {
+                title: "Naomi, mother on maternity leave with six month old talking about her dream program",
+                blocks: [{ text: "for diapers there was the possibility to to take them out every every night, and that was nice because of course so you don't have to store the pannolini, you didn't have to keep them in the house or or near the house, you you just can take them out every night." }],
+              }
+            ],
           },
           {
-            text: "Diapers are relevant topic in our family. It divides our roles as parents - dad manages poop/diapers and I manage other things",
+            text: "Diapers are a way to connect with their child and share responsibilities with their partner",
             image: livingRoom,
+            icon: bulb,
+            windows: [
+              {
+                title: "Mother and father sharing responsibilities",
+                blocks: [
+                  {
+                    text: "Diapers are relevant topic in our family. It divides our roles as parents - dad manages poop/diapers and I manage other things",
+                  },
+                ],
+              },
+              {
+                title: "Owen discussing how diapers are a way to connect with his child",
+                blocks: [
+                  {
+                    text: "I take the dirty diaper, put it on the side, put a new clean diaper, and then after that, because I just interacted with him, he is now like, like more in need of like interacting with me."
+                  }
+                ]
+              }
+              // { blocks: [{ note: "TODO: second bubble for this card" }] },
+            ],
           },
           {
-            text: "I know they are good for the environment but for me it’s not very comfortable, I’m always in a rush. If I have to wash all the diapers and everything, I don’t know. I have a big home and I have to take care. So it’s not very easy",
+            text: "Some parents are environmentally conscious but they still chose disposable diapers",
             image: children,
+            icon: bulb,
+            windows: [
+              {
+                title: "Noella, environmentally invested parent",
+                blocks: [
+                  {
+                    text: "But I will also say that convenience is a big part of why we chose the the the plastic diapers in the end… like yes I I am very concerned about like the environment and our CO two footprint and and the washes and the changing of mattresse… it is also because in some aspect [single use diapers] it's cheap"
+                  }
+                ]
+              },
+              {
+                title: "Piper - another mother",
+                blocks: [
+                  {
+                    text: "I know for the environment [cloth is] the good one, but for me it's not very comfortable. I'm always in a rush. If I have to watch all the diapers and everything. I don't know.",
+                  },
+                ],
+              },
+            ],
           },
           // {
           //   text: "Municipality provides bins - but not enough to dispose all diapers",
           //   image: italyBins,
           // },
           {
-            text: "Municipality provides bin bags - but not enough to dispose all diapers",
+            text: "There aren't enough accessible tools for parents to recycle diapers",
             image: italyBins,
+            icon: bulb,
+            windows: [
+              {
+                title: "An additional responsibility",
+                blocks: [
+                  {
+                    text: "...a recycling programme is something I would be like, but it is also additional responsbility to gather bins and hand it over to a recycler. Maybe if they buy me the bin & pick them up, it could be nice",
+                  },
+                ],
+              },
+              {
+                title: "Finding the gap",
+                blocks: [
+                  {
+                    text: "we identified the gap in the system and what would be the most effective way to make a linear economy into a circular economy",
+                  },
+                ],
+              },
+            ],
           },
-          {
-            text: "Separating out diapers and wet-wipes is a challenging because the needs of the recycling are specific",
-            image: sorting,
-          },
+          // {
+          //   text: "Separating out diapers and wet-wipes is a challenging because the needs of the recycling are specific",
+          //   image: sorting,
+          //   icon: bulb,
+          //   windows: [
+          //     { blocks: [{ note: "TODO: first bubble for this card" }] },
+          //     { blocks: [{ note: "TODO: second bubble for this card" }] },
+          //   ],
+          // },
         ],
         underTheHood: {
           blocks: [
@@ -262,100 +362,19 @@ export const chapters = [
 
   // 6 ────────────────────────────────────────────────────────────────────────
   {
-    id: "convenience-priority",
-    title: "==CONVENICNE== is top priority, even for environmentally conscious parents",
-    transition: "in summary...",
-    sections: [
-      {
-        // Full-width figure, no step cards. Each entry in `windows` is one glowing window
-        // in the townscape; clicking it opens a dialog with that entry's own content.
-        type: "figure",
-        id: "convenience-priority-figure",
-        graphic: "convenience-priority",
-        aspectRatio: "1600 / 1300", // townscape.svg viewBox
-        visual: "Mothers' priorities, leading to a cloth diaper subscription service.",
-        // Window: { window?, title?, blocks }  (blocks as in underTheHood)
-        //   window  fixed window id from townscape-windows.csv (e.g. "R07-F2-W1"); omit for a random one
-        windows: [
-          {
-            title: "Motherhood is time consuming",
-            blocks: [
-              {
-                list: [
-                  "mother hood is time consuming",
-                  "if there were a recycling programme, it should fit into their busy schedule",
-                  "**parents make decisions based on child's comfort & an ability to familiarise them to alternatives like cloth diapers**",
-                ],
-              },
-            ],
-          },
-          {
-            title: "An additional responsibility",
-            blocks: [{ text: "...a recycling programme is something I would be like, but it is also additional responsbility to gather bins and hand it over to a recycler. Maybe if they buy me the bin & pick them up, it could be nice" }],
-          },
-          {
-            title: "We interviewed mothers",
-            blocks: [
-              { text: "we did generative research & interviewed mothers" },
-              {
-                images: [
-                  "Interview synthesis: feeling of joyfulness but exhaustion · visibility & operating in short term plans/goals · convenience is TOP PRIORITY · needs rest & sleep · multi-tasker to finish chores · making decisions based off of their child's needs",
-                ],
-              },
-            ],
-          },
-          {
-            title: "Finding the gap",
-            blocks: [
-              {
-                text: "we identified the gap in the system and what would be the most effective way to make a linear economy into a circular economy",
-              },
-            ],
-          },
-          {
-            title: "A cloth diaper service",
-            blocks: [
-              {
-                text: "So here's a service that provides access to try cloth diapers and move towards an env conscious choice",
-              },
-            ],
-          },
-          {
-            title: "A subscription model",
-            blocks: [
-              {
-                text: "A subscription based model where we evaluated that making cloth diapers more accessible and convenient + cheaper for people to use",
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  },
-
-  // 7 ────────────────────────────────────────────────────────────────────────
-  {
     id: "convenience-vs-env",
-    title: "Evaluating convenience with env consciousness",
-    transition: "What if we can create an opportunity for parents to test, experiment and familiase themselves with environmentally conscious options?",
+    title: "What if we can create an opportunity for parents to test, experiment and familiase themselves with environmentally conscious options?",
+    transition: "...evaluating convenience with environmental consciousness",
+    transitionArt: { src: italyMap, side: "left" },
     sections: [
       {
-        type: "scrolly",
-        id: "convenience-vs-env-scrolly",
+        // Full-width video (src/graphics/video.js): plays when clicked, pauses when scrolled away
+        type: "figure",
+        id: "convenience-vs-env-figure",
         graphic: "convenience-vs-env",
-        // Video visual (src/graphics/video.js): plays muted while on screen, pauses when scrolled away
+        aspectRatio: "16 / 9.6", // 1920×1080 video plus room for the caption underneath
+        mobileAspectRatio: "16 / 11", // the caption takes a bigger share on narrow screens
         video: { src: evaluativePrototype, caption: "Evaluative prototype: cloth diaper delivery service" },
-        steps: [
-          { list: ["combined the fact that convenience with env conscious decision is a way to go..."] },
-          {
-            text: "so we provided a delivery service designed for convenience and use alternative diaper usage i.e. cloth diapers",
-          },
-          {
-            text: "what we learnt from our prototype evaluation showed us that",
-            ordered: true,
-            list: ["providing a service with re-used diapers is the least of the concerns for parents", "..."],
-          },
-        ],
         underTheHood: {
           blocks: [{ text: "our prototype video..." }, { video: "Prototype video" }],
         },
@@ -363,12 +382,12 @@ export const chapters = [
     ],
   },
 
-  // 8 ────────────────────────────────────────────────────────────────────────
+  // 7 ────────────────────────────────────────────────────────────────────────
   {
     id: "reasons-for-rejection",
     title: "Because...",
     transition: "and parents rejected it...",
-    transitionClass: "transition--big",
+    transitionArt: { src: collectionRoute, side: "right" },
     sections: [
       {
         type: "cards",
@@ -376,14 +395,24 @@ export const chapters = [
         layout: "bubbles",
         steps: [
           {
-            text: "we can look into evaluating a diaper recycling programme that focuses on an effective collection strategy",
-            ordered: true
+            text: "I feel the thing where I'm feeling you're putting the effort is the thing that right now I find the least problematic about my diapers. Like I will still not use this because it's still not tap into the biggest issue that I have about diapers.",
+            author: "Owen, father of 5 month old",
+            image: children,
           },
           {
-            text: "innovation in the diaper design itself to make it more sustainable and environmentally friendly",
+            text: "...in your video, the emphasis seems in that last part where ... you send them back and they get upcycle ..., which sounds cool, but ... [it] is not in my top five of biggest",
+            author: "Aurora, mother of 5 month old",
+            image: livingRoom,
           },
           {
-            text: "cater the cloth diapers to a very niche demographic (age group + geography + income class)"
+            text: "I don't think I will buy secondhand underwear. ... it's a cultural thing, but ... scientifically ... [reused diapers does not have] zero bacteria and zero virus. ... for my baby whose skin is way more delicate than mine, I think I will question that even more",
+            author: "Oliver, father of two year old",
+            image: kitchen,
+          },
+          {
+            text: "I would say ... going from ... non-reusable diapers to [cloth], and the next one is going from [cloth] to ... reusable ..., so that's ... the next level of ... reusability, which I think is more difficult to accept than going to [cloth].",
+            author: "Oliver, father of two year old",
+            image: clothDiaper,
           }
         ],
         underTheHood: {
@@ -393,12 +422,12 @@ export const chapters = [
     ],
   },
 
-  // 9 ────────────────────────────────────────────────────────────────────────
+  // 8 ────────────────────────────────────────────────────────────────────────
   {
     id: "future-direction",
-    title: "Future direction",
-    transition: "...",
-    transitionClass: "transition--big",
+    title: "Our future direction",
+    transition: "...and now",
+    transitionArt: { src: ants, side: "left" },
     sections: [
       {
         type: "cards",

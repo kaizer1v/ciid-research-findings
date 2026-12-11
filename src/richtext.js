@@ -42,10 +42,14 @@ export function listHtml(items, ordered = false, depth = 0) {
   return `<${tag}${type}>${lis.map((li) => `<li>${li}</li>`).join("")}</${tag}>`;
 }
 
-/** Step card content: { text?, list?, ordered? } */
+/** Step card content: { text?, list?, ordered?, author?, icon? }. With `author` the text is shown as a quote. */
 export function stepHtml(step) {
-  let html = "";
+  // icon: small illustration stuck on the card's corner, like a sticker
+  let html = step.icon ? `<img class="step__icon" src="${escape(step.icon)}" alt="" aria-hidden="true">` : "";
   if (step.text) html += `<p>${md(step.text)}</p>`;
   if (step.list) html += listHtml(step.list, step.ordered);
+  if (step.author) {
+    html = `<figure class="quote"><blockquote>${html}</blockquote><figcaption>— ${escape(step.author)}</figcaption></figure>`;
+  }
   return html;
 }

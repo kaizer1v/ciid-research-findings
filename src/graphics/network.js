@@ -23,8 +23,10 @@ import * as d3 from "d3";
  *
  * A link that closes a loop (e.g. recycling back into manufacturing) is drawn as an arc around the
  * outside of the graph. Nodes can be dragged; hovering a node highlights its connections.
+ * Highlighted nodes grow and turn green; highlighted links get thicker, green strokes and arrows.
  */
 const NODE_R = 9;
+const NODE_R_ACTIVE = 15; // radius of a highlighted node
 const LINE_H = 15; // label line height (px)
 const FADE_MS = 600;
 
@@ -146,20 +148,27 @@ export function networkGraphic(container, { section } = {}) {
   const spec = section ?? {};
   const steps = spec.steps ?? [];
   const markerId = `arrow-${Math.random().toString(36).slice(2, 8)}`;
+  const activeMarkerId = `${markerId}-active`;
 
   const svg = container.append("svg").attr("class", "network");
-  svg
-    .append("defs")
-    .append("marker")
-    .attr("id", markerId)
-    .attr("viewBox", "0 -5 10 10")
-    .attr("refX", 10)
-    .attr("markerWidth", 7)
-    .attr("markerHeight", 7)
-    .attr("orient", "auto")
-    .append("path")
-    .attr("d", "M0,-4L10,0L0,4Z")
-    .attr("class", "network__arrow");
+  const defs = svg.append("defs");
+  // Arrowheads scale with the stroke, so the highlighted one (thicker stroke) is drawn smaller
+  [
+    [markerId, 7, "network__arrow"],
+    [activeMarkerId, 4, "network__arrow network__arrow--active"],
+  ].forEach(([id, size, cls]) =>
+    defs
+      .append("marker")
+      .attr("id", id)
+      .attr("viewBox", "0 -5 10 10")
+      .attr("refX", 10)
+      .attr("markerWidth", size)
+      .attr("markerHeight", size)
+      .attr("orient", "auto")
+      .append("path")
+      .attr("d", "M0,-4L10,0L0,4Z")
+      .attr("class", cls)
+  );
   const linkLayer = svg.append("g").attr("class", "network__links");
   const nodeLayer = svg.append("g").attr("class", "network__nodes");
 
@@ -181,7 +190,14 @@ export function networkGraphic(container, { section } = {}) {
   function applyHighlight(nodeIds, linkTest) {
     svg.classed("is-focused", !!nodeIds);
     nodeSel.classed("is-active", (n) => !!nodeIds && nodeIds.has(n.id));
-    linkSel.classed("is-active", (l) => !!nodeIds && linkTest(l));
+    linkSel
+      .classed("is-active", (l) => !!nodeIds && linkTest(l))
+      .attr("marker-end", (l) => `url(#${nodeIds && linkTest(l) ? activeMarkerId : markerId})`);
+    // Highlighted nodes grow; arrows follow the radius (see linkPath), so ease it in step with them
+    nodes.forEach((n) => (n.r = nodeIds && nodeIds.has(n.id) ? NODE_R_ACTIVE : NODE_R));
+    nodeSel.select("circle").transition().duration(250).attr("r", (n) => n.r);
+    placeLabels();
+    sim.alpha(Math.max(sim.alpha(), 0.05)).restart(); // redraws arrow ends while the radius changes
   }
   function showStep() {
     applyHighlight(stepNodes, (l) => stepNodes.has(l.source.id) && stepNodes.has(l.target.id));
@@ -233,9 +249,12 @@ export function networkGraphic(container, { section } = {}) {
     // Horizontal layout: alternate labels above/below so neighbours' labels don't overlap
     nodeSel
       .select(".network__label")
-      .attr("y", (d) =>
-        !vertical() && Math.abs(d.col) % 2 ? -(NODE_R + 8) - (d.labelLines.length - 1) * LINE_H : NODE_R + 16
-      );
+      .transition()
+      .duration(250)
+      .attr("y", (d) => {
+        const r = d.r ?? NODE_R;
+        return !vertical() && Math.abs(d.col) % 2 ? -(r + 8) - (d.labelLines.length - 1) * LINE_H : r + 16;
+      });
   }
 
   const sim = d3
@@ -255,16 +274,16 @@ export function networkGraphic(container, { section } = {}) {
       const tdx = x2 - c2x;
       const tdy = y2 - c2y;
       const tlen = Math.hypot(tdx, tdy) || 1;
-      const tx = x2 - (tdx / tlen) * (NODE_R + 3);
-      const ty = y2 - (tdy / tlen) * (NODE_R + 3);
+      const tx = x2 - (tdx / tlen) * ((l.target.r ?? NODE_R) + 3);
+      const ty = y2 - (tdy / tlen) * ((l.target.r ?? NODE_R) + 3);
       return `M${x1},${y1}C${c1x},${c1y} ${c2x},${c2y} ${tx},${ty}`;
     }
     // Gentle curve; end the arrow at the target circle's edge
     const dx = x2 - x1;
     const dy = y2 - y1;
     const dist = Math.hypot(dx, dy) || 1;
-    const tx = x2 - (dx / dist) * (NODE_R + 3);
-    const ty = y2 - (dy / dist) * (NODE_R + 3);
+    const tx = x2 - (dx / dist) * ((l.target.r ?? NODE_R) + 3);
+    const ty = y2 - (dy / dist) * ((l.target.r ?? NODE_R) + 3);
     const r = dist * 2.5;
     return `M${x1},${y1}A${r},${r} 0 0,1 ${tx},${ty}`;
   }
