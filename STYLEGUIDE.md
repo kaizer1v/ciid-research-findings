@@ -42,7 +42,7 @@ Shapes follow a "sticker" style that matches the line illustrations: 2.5px ink b
 
 ## Illustrations
 
-Illustrations live in `src/assets/illustrations/` (diaper, diaper-open, mother, children, kitchen, living-room, flock, italy, italy-bins, bin, garbage-truck, car-ride, sorting). They follow the hand-drawn "peeps" line style of `src/assets/sample_person.svg`. Keep new ones consistent with these rules.
+Illustrations live in `src/assets/illustrations/` (diaper, diaper-open, mother, children, kitchen, living-room, flock, italy, italy-bins, bin, garbage-truck, car-ride, sorting, cloth-diaper, washing-machine). They follow the hand-drawn "peeps" line style of `src/assets/sample_person.svg`. Keep new ones consistent with these rules.
 
 **Line and fill**
 
@@ -77,3 +77,4 @@ Illustrations live in `src/assets/illustrations/` (diaper, diaper-open, mother, 
 - `italy-bins.svg` is `italy.svg` with 8 small bin icons (a simplified `bin.svg`, in full ink) added. They're placed at seeded random spots on land, at least 56px from every house, 20px from the coast and 80px from each other, and outside the dashed neighbourhood circle.
 - Signs and symbols (`car-ride.svg`) follow the same rules: the "no diaper" sign is a no-parking-style prohibition sign, with a tomato (`--tomato`) ring and slash over the closed diaper from `diaper.svg`, outlined in ink. It is the only colour in the picture, so it is what the eye lands on.
 - Reuse drawings rather than redrawing them. `sorting.svg` puts the closed diaper (`diaper.svg`) and a crumpled paper ball over two copies of the mesh bin (`bin.svg`), with the same curved arrows and open chevron heads. Each bin copy needs its own clip-path id.
+- Tell similar objects apart by their details, not by colour. `cloth-diaper.svg` keeps the disposable diaper's silhouette but has rounded snap-on wings, snap buttons, dashed stitching and a polka-dot print instead of tape tabs and stars. Drawings used small (the diapers tumbling in `washing-machine.svg`) use a simplified version with fewer, bigger marks, so they don't turn into dark clumps.

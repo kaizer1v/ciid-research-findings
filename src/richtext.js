@@ -12,6 +12,19 @@ export function md(s) {
 }
 
 /**
+ * Titles: ==word== becomes a highlighted sticker (<span class="hero__mark">), like the hero's "circular".
+ * titleHtml() for headings; plainTitle() wherever the title is used as plain text (tooltips, dialogs).
+ */
+export function titleHtml(s) {
+  // Punctuation right after the sticker stays glued to it, so a lone "," never starts a line.
+  return escape(s).replace(
+    /==(.+?)==([,.;:!?]*)/g,
+    '<span class="nowrap"><span class="hero__mark">$1</span>$2</span>'
+  );
+}
+export const plainTitle = (s) => String(s ?? "").replace(/==(.+?)==/g, "$1");
+
+/**
  * List items are strings; an array right after an item becomes its nested sub-list.
  *   ["item 1", ["sub a", "sub b"], "item 2"]
  */

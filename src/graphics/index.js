@@ -27,7 +27,6 @@ export const graphics = {
   "evaluating-recycling": imageStepsGraphic, // one image per step (step.image)
   "convenience-priority": townscapeGraphic,
   "convenience-vs-env": videoGraphic,
-  "future-direction": visualPlaceholder,
 
   // Examples
   "example-bars": placeholderGraphic,

@@ -93,7 +93,62 @@ export function renderFigure(parent, section, factory = graphics[section.graphic
   return { graphic, destroy: () => el.remove() };
 }
 
+/**
+ * All step cards side by side (no graphic). The cards slide in when the section comes into view:
+ * by default the first from the left, the last from the right and the ones between from the bottom.
+ * A step can choose its own with `enter: "left" | "right" | "bottom"`.
+ * @param section  { id, steps, underTheHood?, hoodTitle? }
+ */
+export function renderCards(parent, section) {
+  const bubbles = section.layout === "bubbles";
+  const el = parent
+    .append("div")
+    .attr("class", `section cards-section${bubbles ? " cards-section--bubbles" : ""}`)
+    .attr("id", section.id);
+  const n = section.steps.length;
+  // Bubbles alternate sides like a conversation, so each one slides in from its own side
+  const enterFrom = (d, i) =>
+    d.enter ?? (bubbles ? (i % 2 ? "right" : "left") : i === 0 ? "left" : i === n - 1 && n > 1 ? "right" : "bottom");
+
+  const cards = el
+    .append("ol")
+    .attr("class", "cards")
+    .selectAll("li")
+    .data(section.steps)
+    .join("li")
+    .attr("class", (d, i) => `cards__item cards__item--from-${enterFrom(d, i)}`)
+    .style("--i", (_, i) => i);
+  cards
+    .append("div")
+    .attr("class", (d) => `step__card${d.note ? " step__card--note" : ""}`)
+    .html((d, i) => (bubbles ? "" : `<span class="cards__number" aria-hidden="true">${i + 1}</span>`) + stepHtml(d));
+
+  if (section.underTheHood) {
+    hoodButton(el.append("div").attr("class", "cards__hood"), section.hoodTitle, section.underTheHood);
+  }
+
+  // Slide in on arrival; reset once the section is fully out of view so it plays again next time
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting && e.intersectionRatio >= 0.35) el.classed("is-in", true);
+        else if (!e.isIntersecting) el.classed("is-in", false);
+      });
+    },
+    { threshold: [0, 0.35] }
+  );
+  io.observe(el.node());
+
+  return {
+    destroy() {
+      io.disconnect();
+      el.remove();
+    },
+  };
+}
+
 export function renderSection(parent, section) {
+  if (section.type === "cards") return renderCards(parent, section);
   if (section.type === "text") return renderText(parent, section);
   if (section.type === "scrolly") return renderScrolly(parent, section);
   if (section.type === "figure") return renderFigure(parent, section);

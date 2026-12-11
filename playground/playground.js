@@ -3,7 +3,7 @@ import { chapters } from "../src/content/chapters.js";
 import { graphics } from "../src/graphics/index.js";
 import { renderScrolly, renderFigure } from "../src/sections.js";
 import { hoodButton } from "../src/hood.js";
-import { stepHtml } from "../src/richtext.js";
+import { stepHtml, plainTitle } from "../src/richtext.js";
 import "../src/styles/main.css";
 import "./playground.css";
 
@@ -18,11 +18,11 @@ const entries = [
       .map((s) => ({
         id: `section:${s.id}`,
         group: "Sections",
-        label: `${i + 1}. ${ch.title}`,
+        label: `${i + 1}. ${plainTitle(ch.title)}`,
         key: s.graphic,
         factory: graphics[s.graphic],
         steps: s.steps?.length ? s.steps : [{}],
-        section: { hoodTitle: ch.title, ...s },
+        section: { hoodTitle: plainTitle(ch.title), ...s },
       }))
   ),
   // Every registered graphic, with its optional demoSteps

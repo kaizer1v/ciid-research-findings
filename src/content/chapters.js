@@ -1,14 +1,19 @@
 /**
  * Story content, following the storyboard ("Final storyboard") left to right.
  *
- * Chapter:  { id, title, transition?, backdrop?, sections: Section[] }
+ * Chapter:  { id, title, transition?, transitionClass?, backdrop?, sections: Section[] }
+ *   title       ==word== highlights a word as a sticker (like the hero's "circular")
  *   transition  lead-in line shown before the chapter ("but ...", "and so ...")
+ *   transitionClass  extra class(es) on that line, e.g. "transition--big"
  *   backdrop    [{ src, width? }] framed images scattered faintly behind the chapter (src/graphics/backdrop.js)
  *
  * Section:  one of
  *   { type: "scrolly", id, graphic, visual?, steps: Step[], underTheHood? }
  *   { type: "text",    id, heading?, paragraphs: string[], underTheHood? }
  *   { type: "figure",  id, graphic, aspectRatio?, underTheHood?, ... }   full-width graphic, no steps
+ *   { type: "cards",   id, steps: Step[], underTheHood? }   all step cards side by side, no graphic;
+ *                      they slide in on arrival (step.enter: "left" | "right" | "bottom" to choose)
+ *                      layout: "bubbles" shows them as full-width speech bubbles, alternating left/right
  *   graphic  key in src/graphics/index.js
  *   visual   what the visualisation should show (displayed by the placeholder)
  *
@@ -47,14 +52,14 @@ export const chapters = [
         visual:
           "Product photos (patterned diaper; baby standing by a diaper box) and a diaper illustration with an 'elasticity' callout.",
         steps: [
-          { text: "absorption levels", features: ["absorbent"] },
+          { text: "Sets the rhythm in parent's lives", features: ["absorbent"] },
           {
-            text: "comfort, convenience for the babies (new born + growing up b/w 1 – 3 yo)",
+            text: "Diaper changing is a moment to bond with my child and share responsbilities with my partner",
             features: ["stretchy", "soft", "comfortable", "convenient"],
           },
-          { text: "they are leak proof", features: ["leakproof"] },
+          { text: "Disposable diapers are suprior to all other alternatives", features: ["leakproof"] },
           // no `features`: every label is shown
-          { text: "babies are happy 😊 wearing them", visual: "baby photo" },
+          // { text: "babies are happy 😊 wearing them", visual: "baby photo" },
         ],
         underTheHood: {
           blocks: [
@@ -131,8 +136,8 @@ export const chapters = [
   // 4 ────────────────────────────────────────────────────────────────────────
   {
     id: "recycling-programme",
-    title: "Diapers are really hard to recycle",
-    transition: "but...",
+    transition: "...because of this, diapers are ubiquitous",
+    title: "and diapers are really hard to recycle",
     backdrop: [
       { src: italyMap, width: 0.26 },
       { src: flock, width: 0.32 },
@@ -196,7 +201,7 @@ export const chapters = [
   // 5 ────────────────────────────────────────────────────────────────────────
   {
     id: "evaluating-recycling",
-    title: "An investigation into diaper usage and recycling behaviours with families",
+    title: "An investigation into diaper usage and recycling behaviours and alternatives",
     transition: "but how would such a programme work for people...?",
     sections: [
       {
@@ -223,16 +228,16 @@ export const chapters = [
             image: livingRoom,
           },
           {
-            text: "Parents make decisions based on child's comfort & an ability to familiarise them to alternatives like cloth diapers",
+            text: "I know they are good for the environment but for me it’s not very comfortable, I’m always in a rush. If I have to wash all the diapers and everything, I don’t know. I have a big home and I have to take care. So it’s not very easy",
             image: children,
           },
+          // {
+          //   text: "Municipality provides bins - but not enough to dispose all diapers",
+          //   image: italyBins,
+          // },
           {
-            text: "Municipality provides bins - but not enough to dispose all diapers",
+            text: "Municipality provides bin bags - but not enough to dispose all diapers",
             image: italyBins,
-          },
-          {
-            text: "Collecting these bins is near impossible showing locations of pick-up points is not helping",
-            image: garbageTruck,
           },
           {
             text: "Separating out diapers and wet-wipes is a challenging because the needs of the recycling are specific",
@@ -258,8 +263,8 @@ export const chapters = [
   // 6 ────────────────────────────────────────────────────────────────────────
   {
     id: "convenience-priority",
-    title: "Convenience is top priority, even for environmentally conscious parents",
-    transition: "and we learnt that...",
+    title: "==CONVENICNE== is top priority, even for environmentally conscious parents",
+    transition: "in summary...",
     sections: [
       {
         // Full-width figure, no step cards. Each entry in `windows` is one glowing window
@@ -332,7 +337,7 @@ export const chapters = [
   {
     id: "convenience-vs-env",
     title: "Evaluating convenience with env consciousness",
-    transition: "and so we challenged it by ...",
+    transition: "What if we can create an opportunity for parents to test, experiment and familiase themselves with environmentally conscious options?",
     sections: [
       {
         type: "scrolly",
@@ -360,31 +365,55 @@ export const chapters = [
 
   // 8 ────────────────────────────────────────────────────────────────────────
   {
-    id: "future-direction",
-    title: "Future direction",
-    transition: "and we learnt that...",
+    id: "reasons-for-rejection",
+    title: "Because...",
+    transition: "and parents rejected it...",
+    transitionClass: "transition--big",
     sections: [
       {
-        type: "scrolly",
-        id: "future-direction-scrolly",
-        graphic: "future-direction",
-        visual: "Future horizons.",
+        type: "cards",
+        id: "reasons-for-rejection-cards",
+        layout: "bubbles",
         steps: [
           {
-            text: "so our future looks like",
-            ordered: true,
-            list: [
-              "we can look into evaluating a diaper recycling programme that is super convenient and fits into convenience",
-            ],
+            text: "we can look into evaluating a diaper recycling programme that focuses on an effective collection strategy",
+            ordered: true
           },
           {
-            text: "The other horizons were",
-            list: [
-              "innovation in the diaper design itself",
-              "cater the cloth diapers to a very niche demographic (age group + geography + income class)",
-              "...",
-            ],
+            text: "innovation in the diaper design itself to make it more sustainable and environmentally friendly",
           },
+          {
+            text: "cater the cloth diapers to a very niche demographic (age group + geography + income class)"
+          }
+        ],
+        underTheHood: {
+          blocks: [{ text: "..." }],
+        },
+      },
+    ],
+  },
+
+  // 9 ────────────────────────────────────────────────────────────────────────
+  {
+    id: "future-direction",
+    title: "Future direction",
+    transition: "...",
+    transitionClass: "transition--big",
+    sections: [
+      {
+        type: "cards",
+        id: "future-direction-cards",
+        steps: [
+          {
+            text: "we can look into evaluating a diaper recycling programme that focuses on an effective collection strategy",
+            ordered: true
+          },
+          {
+            text: "innovation in the diaper design itself to make it more sustainable and environmentally friendly",
+          },
+          {
+            text: "cater the cloth diapers to a very niche demographic (age group + geography + income class)"
+          }
         ],
         underTheHood: {
           blocks: [{ text: "..." }],

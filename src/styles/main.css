@@ -208,6 +208,14 @@ nav, .graphic-label { font-family: var(--font-ui); }
   transform: rotate(-2deg);
 }
 .transition:nth-of-type(even) { transform: rotate(1.5deg); }
+/* A bigger, louder lead-in (chapter.transitionClass: "transition--big") */
+.transition--big {
+  max-width: calc(100% - 3rem);
+  padding: 0.9rem 2.4rem;
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  box-shadow: 8px 8px 0 var(--accent);
+}
 .section--text {
   max-width: var(--measure);
   margin: 0 auto 4rem;
@@ -268,6 +276,99 @@ nav, .graphic-label { font-family: var(--font-ui); }
 .step__card li::marker { color: var(--accent); font-weight: 700; }
 .step__card strong { background: linear-gradient(transparent 55%, color-mix(in srgb, var(--accent) 45%, transparent) 55%); }
 .step__card--note { font-style: italic; border-style: dashed; color: var(--muted); box-shadow: none; }
+
+/* ---- Cards side by side, sliding in (type: "cards") ------------------------ */
+/* overflow-x: clip keeps the off-screen start positions from adding a horizontal scrollbar */
+.cards-section { padding: 1rem 4rem 3rem 2rem; overflow-x: clip; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 2rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.cards__item { display: flex; }
+.cards-section .step__card {
+  position: relative;
+  max-width: none;
+  width: 100%;
+  padding-top: 2.25rem;
+  font-size: 1.05rem;
+  opacity: 1;
+}
+.cards__number {
+  position: absolute;
+  top: -1.1rem;
+  left: 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: var(--stroke);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 2px 2px 0 var(--ink);
+  font: 700 0.95rem var(--font-ui);
+  transform: rotate(-8deg);
+}
+.cards__hood { display: flex; justify-content: center; margin-top: 2.5rem; }
+
+/* entrance: start off to one side, slide in with a little overshoot, one after another */
+.cards__item {
+  opacity: 0;
+  transition: transform 0.8s cubic-bezier(0.2, 1.25, 0.4, 1), opacity 0.5s ease;
+  transition-delay: calc(var(--i, 0) * 0.15s);
+}
+.cards__item--from-left { transform: translateX(-60vw) rotate(-6deg); }
+.cards__item--from-right { transform: translateX(60vw) rotate(6deg); }
+.cards__item--from-bottom { transform: translateY(45vh) rotate(3deg); }
+.cards-section.is-in .cards__item { opacity: 1; transform: none; }
+.cards-section.is-in .cards__item:nth-child(odd) .step__card { transform: rotate(-1deg); }
+.cards-section.is-in .cards__item:nth-child(even) .step__card { transform: rotate(1deg); }
+.cards-section .step__card { transition: transform 0.4s 0.6s; }
+
+@media (max-width: 899px) {
+  .cards-section { padding: 1rem 1rem 3rem; }
+}
+
+/* layout: "bubbles": a conversation of speech bubbles down the full width, alternating sides */
+.cards-section--bubbles .cards {
+  grid-template-columns: 1fr;
+  gap: 2.75rem;
+  max-width: none;
+}
+.cards-section--bubbles .cards__item { width: min(78%, 52rem); }
+.cards-section--bubbles .cards__item:nth-child(even) { justify-self: end; }
+.cards-section--bubbles .step__card {
+  padding: 1.4rem 1.9rem;
+  border-radius: 2rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.35;
+}
+/* tail: a square with the bubble's fill and two inked edges, turned to point down and out */
+.cards-section--bubbles .step__card::after {
+  content: "";
+  position: absolute;
+  bottom: -14px;
+  left: 2.5rem;
+  width: 24px;
+  height: 24px;
+  background: var(--card-bg);
+  border-right: var(--stroke);
+  border-bottom: var(--stroke);
+  transform: skewX(25deg) rotate(45deg);
+}
+.cards-section--bubbles .cards__item:nth-child(even) .step__card::after {
+  left: auto;
+  right: 2.5rem;
+  transform: skewX(-25deg) rotate(45deg);
+}
+
+@media (max-width: 899px) {
+  .cards-section--bubbles .cards__item { width: 92%; }
+}
 
 /* ---- Full-width figure (no steps) ---------------------------------------- */
 /* Right padding keeps the chapter nav dots off the graphic */
@@ -421,7 +522,7 @@ nav, .graphic-label { font-family: var(--font-ui); }
 .network__node.is-sink circle { fill: var(--tomato); }
 .network__node:focus-visible circle { stroke-width: 4; }
 .network__label {
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 600;
   fill: var(--fg);
   paint-order: stroke;
@@ -648,8 +749,9 @@ nav, .graphic-label { font-family: var(--font-ui); }
 /* ---- Footer -------------------------------------------------------------- */
 .footer {
   position: relative;
+  min-height: 80vh;
   margin-top: 8rem;
-  padding: 3rem 1.5rem 4rem;
+  padding: 5rem 1.5rem 3rem;
   background: var(--ink);
   color: var(--cream);
   font-size: 0.95rem;
@@ -662,14 +764,77 @@ nav, .graphic-label { font-family: var(--font-ui); }
   height: 60px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C150 0 300 60 450 30 S750 0 900 30 S1100 60 1200 30 V60 H0 Z' fill='%23221e1f'/%3E%3C/svg%3E") top / 100% 100% no-repeat;
 }
-.footer > * { max-width: var(--measure); margin-left: auto; margin-right: auto; }
 .footer a { color: var(--sun); }
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  max-width: 68rem;
+  min-height: calc(80vh - 8rem);
+  margin: 0 auto;
+}
+.footer__about { max-width: var(--measure); }
+.footer__kicker {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font: 700 0.75rem var(--font-ui);
+  letter-spacing: 0.12em;
+  transform: rotate(-3deg);
+}
+.footer__title { margin: 0.75rem 0 1rem; font-size: clamp(1.6rem, 3vw, 2rem); color: var(--paper); }
+
+/* Team bios: cream-outlined stickers on the dark footer */
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.team__member {
+  padding: 1.25rem;
+  border: 2.5px solid var(--cream);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--c, var(--sun));
+}
+.team__member:nth-child(4n + 1) { --c: var(--tomato); }
+.team__member:nth-child(4n + 2) { --c: var(--sky); }
+.team__member:nth-child(4n + 3) { --c: var(--sun); }
+.team__member:nth-child(4n + 4) { --c: var(--sage); }
+.team__avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border: 2.5px solid var(--cream);
+  border-radius: 50%;
+  background: var(--c, var(--sun));
+}
+.team__avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.team__name { margin: 0; font-size: 1.15rem; color: var(--paper); }
+.team__role { margin: 0.15rem 0 0.6rem; font: 600 0.75rem var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c, var(--sun)); }
+.team__bio { margin: 0; font-size: 0.9rem; line-height: 1.5; opacity: 0.85; }
+
+.footer__copyright {
+  margin: auto 0 0;
+  padding-top: 1.5rem;
+  border-top: 2px dashed rgba(255, 248, 236, 0.25);
+  font: 0.8rem var(--font-ui);
+  opacity: 0.7;
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .townscape .window.is-hood { animation: none; }
   .townscape__ring { animation: none; opacity: 1; }
   .network__link { animation: none; }
+  .cards__item, .cards-section .step__card { transition: none; }
+  .cards__item { transform: none !important; opacity: 1; }
   .image-steps__frame, .image-steps__frame.is-active { transition: none; }
   .anatomy__label, .anatomy__leader, .anatomy__label rect, .anatomy__label text { transition: none; }
   .step__card { transition: none; }
@@ -682,3 +847,7 @@ nav, .graphic-label { font-family: var(--font-ui); }
   .progress { display: none; }
   .chapter { border-radius: 24px; }
 }
+
+/* Keeps a title sticker and its trailing punctuation on one line. */
+.nowrap { white-space: nowrap; }
+.nowrap > .hero__mark { margin-right: 0.25em; }

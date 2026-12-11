@@ -1,6 +1,7 @@
 import * as d3 from "d3";
 import { chapters } from "./content/chapters.js";
 import { renderSection } from "./sections.js";
+import { titleHtml, plainTitle } from "./richtext.js";
 import { observeSteps } from "./scrolly.js";
 import { renderBackdrop } from "./graphics/backdrop.js";
 import "./styles/main.css";
@@ -15,7 +16,7 @@ const instances = [];
 // ---- Render chapters & sections from config --------------------------------
 chapters.forEach((chapter, i) => {
   if (chapter.transition) {
-    story.append("p").attr("class", "transition").style("--accent", chapterColor(i)).text(chapter.transition);
+    story.append("p").attr("class", ["transition", chapter.transitionClass].filter(Boolean).join(" ")).style("--accent", chapterColor(i)).text(chapter.transition);
   }
 
   const chapterEl = story
@@ -26,10 +27,10 @@ chapters.forEach((chapter, i) => {
   if (chapter.backdrop) renderBackdrop(chapterEl, chapter.backdrop);
   const header = chapterEl.append("header").attr("class", "chapter__header");
   header.append("span").attr("class", "chapter__number").text(String(i + 1).padStart(2, "0"));
-  header.append("h2").attr("class", "chapter__title").text(chapter.title);
+  header.append("h2").attr("class", "chapter__title").html(titleHtml(chapter.title));
 
   chapter.sections.forEach((section) => {
-    const { graphic } = renderSection(chapterEl, { hoodTitle: chapter.title, ...section });
+    const { graphic } = renderSection(chapterEl, { hoodTitle: plainTitle(chapter.title), ...section });
     if (graphic) instances.push(graphic);
   });
 });
@@ -41,7 +42,7 @@ const links = d3
   .data(chapters)
   .join("a")
   .attr("href", (d) => `#${d.id}`)
-  .attr("title", (d) => d.title)
+  .attr("title", (d) => plainTitle(d.title))
   .style("--accent", (_, i) => chapterColor(i))
   .text((_, i) => i + 1);
 
