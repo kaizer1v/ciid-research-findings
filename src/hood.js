@@ -11,9 +11,11 @@ import diaperIcon from "./assets/illustrations/diaper.svg";
  *   { text: "..." }                       paragraph (**bold**, *italic*)
  *   { note: "..." }                       author's note / TODO (shown as a note)
  *   { list: [...], ordered? }             bullet / numbered list (nested arrays = sub-lists)
- *   { images: [Media | string, ...] }     row of images (string = caption)
+ *   { images: [Media | string, ...] }     row of images
  *   { video: Media | string }             video
  * Media: { caption, src?, alt? }  — without src a placeholder is shown.
+ * A string is the name of a photo in src/assets/originals (e.g. "section_03-01", no extension);
+ * any other string is shown as a placeholder with that caption.
  */
 let dialog;
 
@@ -38,7 +40,17 @@ function ensureDialog() {
   return dialog;
 }
 
-const asMedia = (m) => (typeof m === "string" ? { caption: m } : m);
+// Photos in src/assets/originals, by file name without extension
+const originals = Object.fromEntries(
+  Object.entries(
+    import.meta.glob("./assets/originals/*.{jpg,jpeg,png,webp,gif}", { eager: true, query: "?url", import: "default" }),
+  ).map(([path, url]) => [path.split("/").pop().replace(/\.[^.]+$/, ""), url]),
+);
+
+const asMedia = (m) => {
+  if (typeof m !== "string") return m;
+  return originals[m] ? { src: originals[m], alt: "" } : { caption: m };
+};
 
 function renderMedia(parent, media, kind) {
   const fig = parent.append("figure").attr("class", `hood__media hood__media--${kind}`);

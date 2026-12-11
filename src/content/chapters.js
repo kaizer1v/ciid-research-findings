@@ -70,14 +70,14 @@ export const chapters = [
           // no `features`: every label is shown
           // { text: "babies are happy 😊 wearing them", visual: "baby photo" },
         ],
-        underTheHood: {
-          blocks: [
-            { text: "show our desktop research about diapers and it's facts" },
-            { images: ["Desktop research: diaper facts"] },
-            { text: "+ some of the statements/quotes from our interviews" },
-            { images: ["Interview quotes"] },
-          ],
-        },
+        // underTheHood: {
+        //   blocks: [
+        //     { text: "show our desktop research about diapers and it's facts" },
+        //     { images: ["Desktop research: diaper facts"] },
+        //     { text: "+ some of the statements/quotes from our interviews" },
+        //     { images: ["Interview quotes"] },
+        //   ],
+        // },
       },
     ],
   },
@@ -190,14 +190,7 @@ export const chapters = [
         underTheHood: {
           blocks: [
             { text: "we did so by understanding the system" },
-            { images: ["Systems map (sticky notes)"] },
-            {
-              text: "we identified the gap in the system and what would be the most effective way to make a linear economy into a circular economy",
-            },
-            { images: ["Sketch: starlings' co-ordinated movements"] },
-            {
-              text: "we got inspired by nature and then took inspiration from birds & ants and using those metaphors",
-            },
+            { images: ["section_02-01", "section_02-02"] },
           ],
         },
       },
@@ -325,10 +318,10 @@ export const chapters = [
                 ],
               },
               {
-                title: "Finding the gap",
+                title: "Owen talking about pediatrian visit when they told him they had to hold the diaper",
                 blocks: [
                   {
-                    text: "we identified the gap in the system and what would be the most effective way to make a linear economy into a circular economy",
+                    text: "…it was kind of shocking. And they just said it like as such the most normal thing. Oh, we don't [have a container for diapers]…[You] have to take it home, and we're like this thing is full of pee…Okay",
                   },
                 ],
               },
@@ -346,14 +339,14 @@ export const chapters = [
         ],
         underTheHood: {
           blocks: [
-            { text: "we did generative research & interviewed mothers" },
-            { images: ["Interview session"] },
-            {
-              text: "we wanted to learn challenges in recycling programme - we used a magic-wand method to paint a future and ask them questions about challenges they foresee",
-            },
-            { text: "we asked them about experience and using disposable diapers and how their experience with it" },
-            { images: ["A mother showing a used diaper", "Diaper disposal bin"] },
-            { text: "we asked them about their routines, motherhood and their schedules" },
+            { text: "we did generative research & interviewed mothers and visited an elder care facility" },
+            { images: ["section_03-01", "section_03-02", "section_03-03", "section_03-04"] },
+            // {
+            //   text: "we wanted to learn challenges in recycling programme - we used a magic-wand method to paint a future and ask them questions about challenges they foresee",
+            // },
+            // { text: "we asked them about experience and using disposable diapers and how their experience with it" },
+            // { images: ["A mother showing a used diaper", "Diaper disposal bin"] },
+            // { text: "we asked them about their routines, motherhood and their schedules" },
           ],
         },
       },
@@ -363,7 +356,7 @@ export const chapters = [
   // 6 ────────────────────────────────────────────────────────────────────────
   {
     id: "convenience-vs-env",
-    title: "What if we can create an opportunity for parents to test, experiment and familiase themselves with environmentally conscious options?",
+    title: "our evaluative research...",
     transition: "...evaluating convenience with environmental consciousness",
     transitionArt: { src: italyMap, side: "left" },
     sections: [
@@ -376,7 +369,7 @@ export const chapters = [
         mobileAspectRatio: "16 / 11", // the caption takes a bigger share on narrow screens
         video: { src: evaluativePrototype, caption: "Evaluative prototype: cloth diaper delivery service" },
         underTheHood: {
-          blocks: [{ text: "our prototype video..." }, { video: "Prototype video" }],
+          blocks: [{ images: ["section_04-01", "section_04-02", "section_04-03"] }],
         },
       },
     ],
@@ -415,9 +408,6 @@ export const chapters = [
             image: clothDiaper,
           }
         ],
-        underTheHood: {
-          blocks: [{ text: "..." }],
-        },
       },
     ],
   },
@@ -425,7 +415,7 @@ export const chapters = [
   // 8 ────────────────────────────────────────────────────────────────────────
   {
     id: "future-direction",
-    title: "Our future direction",
+    title: "Future horizons",
     transition: "...and now",
     transitionArt: { src: ants, side: "left" },
     sections: [
@@ -434,19 +424,16 @@ export const chapters = [
         id: "future-direction-cards",
         steps: [
           {
-            text: "we can look into evaluating a diaper recycling programme that focuses on an effective collection strategy",
+            text: "Prototype an accessible touchpoints for a recycling programme",
             ordered: true
           },
           {
-            text: "innovation in the diaper design itself to make it more sustainable and environmentally friendly",
+            text: "Innovate diaper materials to make it more sustainable and environmentally friendly",
           },
           {
-            text: "cater the cloth diapers to a very niche demographic (age group + geography + income class)"
+            text: "Widen the scope of an evaluative research to include families from different socio-economic backgrounds"
           }
         ],
-        underTheHood: {
-          blocks: [{ text: "..." }],
-        },
       },
     ],
   },
