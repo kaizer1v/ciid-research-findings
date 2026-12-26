@@ -1,3 +1,4 @@
+import "d3-transition"; // see src/main.js: keeps selection.transition() in production builds
 /**
  * Graphic registry. A scrolly section's `graphic` key picks a factory here.
  *

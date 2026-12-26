@@ -1,4 +1,7 @@
 import * as d3 from "d3";
+// selection.transition() is added by d3-transition as a side effect; d3 is marked side-effect free,
+// so the production build drops it unless it's imported directly
+import "d3-transition";
 import { chapters } from "./content/chapters.js";
 import { renderSection } from "./sections.js";
 import { titleHtml, plainTitle } from "./richtext.js";
